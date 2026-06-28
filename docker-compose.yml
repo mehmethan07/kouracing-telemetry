@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  influxdb:
+    image: influxdb:2.7
+    container_name: telemetry-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    env_file:
+      - .env
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${INFLUX_INIT_USERNAME:-admin}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUX_INIT_PASSWORD:-kouracing123}
+      - DOCKER_INFLUXDB_INIT_ORG=${INFLUX_ORG:-KOURACING}
+      - DOCKER_INFLUXDB_INIT_BUCKET=${INFLUX_BUCKET:-telemetry_data}
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUX_TOKEN}
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    build: .
+    container_name: telemetry-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3001:3001"
+      - "5000:5000/udp"
+    depends_on:
+      influxdb:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: ../telemetry-dashboard
+    container_name: telemetry-dashboard
+    restart: unless-stopped
+    env_file:
+      - ../telemetry-dashboard/.env
+      - .env
+    environment:
+      - NODE_ENV=production
+      - GATEWAY_URL=http://gateway:3001
+    ports:
+      - "3005:3000"
+    depends_on:
+      gateway:
+        condition: service_started
+      influxdb:
+        condition: service_healthy
+
+volumes:
+  influxdb_data:

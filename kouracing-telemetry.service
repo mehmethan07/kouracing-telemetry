@@ -1,0 +1,19 @@
+[Unit]
+Description=KOU Racing Telemetry Binary Gateway
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/kouracing-telemetry
+ExecStart=/usr/bin/node /home/pi/kouracing-telemetry/index.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kouracing-telemetry
+EnvironmentFile=/home/pi/kouracing-telemetry/.env
+
+[Install]
+WantedBy=multi-user.target

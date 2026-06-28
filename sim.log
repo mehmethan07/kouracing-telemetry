@@ -1,0 +1,5 @@
+[SIMULATOR] Starting 60Hz realistic telemetry simulator sending to 127.0.0.1:5000...
+[SIMULATOR] Press Ctrl+C to stop.
+[SIMULATOR] Sent Packet #60: Speed=116 km/h, RPM=13042, Temp=71.9°C, Lap=1
+[SIMULATOR] Sent Packet #120: Speed=125 km/h, RPM=11565, Temp=80.5°C, Lap=1
+[SIMULATOR] Sent Packet #180: Speed=130 km/h, RPM=11957, Temp=86.7°C, Lap=1

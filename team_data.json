@@ -1,0 +1,68 @@
+{
+  "drivers": [
+    {
+      "id": "1",
+      "name": "Driver 1",
+      "role": "Main Driver",
+      "weight": "75"
+    },
+    {
+      "id": "2",
+      "name": "Driver 2",
+      "role": "Test Driver",
+      "weight": "70"
+    }
+  ],
+  "specs": [
+    {
+      "id": "s1",
+      "label": "Motor",
+      "value": "EMRAX 228"
+    },
+    {
+      "id": "s2",
+      "label": "Battery",
+      "value": "96S LiFePO4"
+    },
+    {
+      "id": "s3",
+      "label": "Inverter",
+      "value": "Cascadia PM100"
+    },
+    {
+      "id": "s4",
+      "label": "Max Power",
+      "value": "80 kW"
+    },
+    {
+      "id": "s5",
+      "label": "Max Torque",
+      "value": "240 Nm"
+    },
+    {
+      "id": "s6",
+      "label": "Curb Weight",
+      "value": "285 kg"
+    }
+  ],
+  "notes": [
+    {
+      "id": "v_1780860927496",
+      "title": "vxxt",
+      "content": "",
+      "date": "6/7/2026, 22:35:27"
+    },
+    {
+      "id": "v_1780860725137",
+      "title": "v1.1",
+      "content": "Adjusted rear wing angle (+2 degrees) for increased downforce at high-speed corners. Decreased tire pressures by 0.1 bar.",
+      "date": "6/7/2026, 22:32:05"
+    },
+    {
+      "id": "v_1780860690711",
+      "title": "v1.0",
+      "content": "Initial setup with baseline aerodynamics and standard suspension settings.",
+      "date": "6/7/2026, 22:31:30"
+    }
+  ]
+}

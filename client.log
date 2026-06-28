@@ -1,0 +1,11 @@
+Error: Unexpected server response: 302
+    at ClientRequest.<anonymous> (/home/pi/kouracing-telemetry/node_modules/ws/lib/websocket.js:930:7)
+    at ClientRequest.emit (node:events:508:28)
+    at HTTPParser.parserOnIncomingClient (node:_http_client:780:27)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+    at Socket.socketOnData (node:_http_client:615:22)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
